@@ -1,192 +1,225 @@
-# Design Rationale — Ethiopian Fintech HCI Prototype
+# Design Rationale: Ethiopian Fintech HCI Prototype
 
 ## Overview
 
-Every design decision in this prototype was made in response to a 
-specific constraint imposed by our target user: a low-literacy 
-Ethiopian adult accessing capital market information on a mobile 
-device for the first time. This document records those decisions 
-and their justifications.
+The prototype is aimed at a low-literacy Ethiopian adult accessing
+capital market information on a mobile device for the first time. This
+document records each design decision, the reasoning behind it, and
+where published evidence supports it or cuts against it. None of these
+decisions has been tested with users yet.
 
 ---
 
-## Decision 1 — Mobile-first, Android-first
+## Decision 1: Mobile-first, Android-first
 
-**Decision:** The prototype is designed for a 393×852px mobile 
-frame representing a mid-range Android device.
+**Decision:** The prototype is designed for mobile, with Android as the
+intended platform. The screens use a 393×852px frame.
 
-**Rationale:** Ethiopian smartphone penetration is overwhelmingly 
-Android-based, driven by affordable Chinese-manufactured handsets 
-in the 2,000–5,000 birr range. Desktop and iOS interfaces are 
-irrelevant to our target population. Every layout decision — 
-touch target sizes (minimum 48px), bottom-anchored primary actions, 
-single-column layouts — follows from this constraint.
+**Rationale:** In September 2026, Android accounted for about 95% of
+mobile operating system usage in Ethiopia, measured from web traffic
+(StatCounter, 2026). The screens use a mainly single-column layout, and
+the main buttons are about 56px high so that they are easy to tap.
 
----
-
-## Decision 2 — Icon-only navigation on the Home screen
-
-**Decision:** The home screen presents three navigation options 
-as icons with no visible text labels on first load. Labels appear 
-only on tap.
-
-**Rationale:** Research on icon comprehension (McDougall, Curry & 
-de Bruijn, 1999) establishes that familiar, concrete icons 
-communicate function independently of literacy level when the 
-icon-referent relationship is culturally appropriate. Text labels 
-add cognitive load for users with low reading fluency without 
-adding navigational value. The tap-to-reveal label behavior 
-accommodates users who need textual confirmation without 
-imposing it on users who don't.
-
-**Risk acknowledged:** Icon comprehension is culturally variable. 
-The usability study will test whether our chosen icons (plant for 
-portfolio growth, bar chart for market, person for help) transfer 
-meaning correctly to Ethiopian users without prior fintech exposure.
+**Known limitation:** 393×852 is the screen size of the iPhone 15 and
+iPhone 16, not of a typical Android phone. The layout still needs to be
+checked on smaller, lower-cost Android screens.
 
 ---
 
-## Decision 3 — Color and arrow before numbers on Portfolio screen
+## Decision 2: Icon-first navigation on the Home screen
 
-**Decision:** The Portfolio Overview screen shows only a large 
-colored circle (green = up, red = down) and a directional arrow. 
-Numbers are hidden behind a secondary tap.
+**Decision:** The home screen presents three navigation options as
+icons with no visible text labels on first load. Labels appear on tap.
+The screenshot 02-Home shows the state after tapping.
 
-**Rationale:** The most important information for a first-time 
-investor is directional: did my investment go up or down? Numerical 
-precision is secondary and cognitively demanding. Color communicates 
-valence pre-consciously (Hunsicker, 2012), meaning users receive 
-the critical signal before processing any text or numbers. 
-Progressive disclosure — revealing detail only on demand — reduces 
-cognitive load for low-literacy users while preserving full 
-information access for users who want it.
+**Rationale:** The aim is to let users choose an option without having
+to read. Medhi et al. (2011) recommend graphical cues for low-literacy
+users, and Medhi et al. (2007) found that semi-abstract drawings were
+recognized better than complex abstract graphics. The label stays
+available for users who want to confirm their choice in text.
 
-**Risk acknowledged:** Green and red carry different cultural 
-associations in different contexts. In some Ethiopian cultural 
-contexts red signals warning rather than loss specifically. 
-The usability study will test whether participants correctly 
-interpret color as directional rather than as a general alert.
+**Evidence against this decision:** Srivastava et al. (2021) recommend
+keeping text minimal and combining it with other modes, not removing
+it. In a study of about 20 health workers in northern Ethiopia, 17
+could not identify standard home, save and calendar icons, and those
+who liked icons also wanted text with them (Belay & McCrickard, 2015).
+Labels that are always visible may therefore work better.
 
----
-
-## Decision 4 — Locally meaningful units instead of currency amounts
-
-**Decision:** Financial changes are expressed in locally meaningful 
-equivalents (kilograms of coffee, months of school fees) before 
-birr amounts.
-
-**Rationale:** Abstract numerical financial values are difficult 
-to interpret without financial literacy context. Research on 
-financial decision-making in low-income populations (Bock et al., 
-2016) consistently shows that concrete real-world equivalents 
-improve comprehension and decision quality compared to currency 
-figures alone. Ibtasam et al. (2018) specifically document how 
-conventional financial interfaces fail low-literacy women in 
-Pakistan by assuming numerical fluency. Our locally meaningful 
-unit layer is a direct design response to this documented failure.
-
-**Choice of units:** Coffee (ቡና) was selected as the primary 
-reference unit because it is a universally understood commodity 
-across Ethiopian economic contexts, urban and rural. School fees 
-serve as a secondary unit for users with children. Both are 
-revised based on usability study findings.
+**To be tested:** Whether the chosen icons (plant for portfolio, bar
+chart for market, person for help) carry the intended meaning, and
+whether hiding the labels helps or hurts.
 
 ---
 
-## Decision 5 — Voice query interface
+## Decision 3: Color and arrow before amounts on the Portfolio screen
 
-**Decision:** A floating microphone button appears on every screen, 
-giving users the ability to ask questions in spoken Amharic at 
-any point in the app.
+**Decision:** The Portfolio Overview screen leads with a large colored
+circle (green = up, red = down) and a directional arrow. Below it, two
+short lines in Amharic say that the share has risen and by roughly how
+many kilograms of coffee. The birr amount is shown only after tapping a
+button. The current Portfolio screens show the rising state only.
 
-**Rationale:** Literacy barriers that impede text-based navigation 
-do not impede voice interaction. Vashistha et al. (2015) demonstrated 
-that voice interfaces enable meaningful participation in information 
-systems for users who are excluded by text-based equivalents. 
-Medhi et al. (2011) specifically found that voice modality 
-significantly reduced task abandonment for non-literate mobile 
-money users compared to text navigation.
+**Rationale:** This design assumes that the first thing a new investor
+wants to know is directional: did my investment go up or down? The exact
+amount comes second. Showing detail only on demand keeps the first
+screen simple while keeping the full information available.
 
-**Known limitation:** Amharic speech recognition accuracy in 
-commercial APIs (Google Speech-to-Text, Azure Cognitive Services) 
-is significantly lower than English accuracy, particularly for 
-domain-specific financial terminology. The voice interface in 
-this prototype is tested using Wizard of Oz methodology (Kelley, 
-1984) — a researcher manually produces responses that simulate 
-system behavior — to separate interface design questions from 
-speech recognition accuracy questions. The usability study will 
-document failure points to inform future technical development.
+**Evidence against this decision:** Medhi et al. (2007) found that
+participants recognized digits easily, and Srivastava et al. (2021)
+recommend using numbers to convey information. Hiding the birr amount
+may remove something users can already read.
 
----
-
-## Decision 6 — Three distinct error states
-
-**Decision:** The prototype handles three error types separately: 
-no internet connection, session timeout, and unknown general error. 
-Each has a distinct visual treatment and primary action.
-
-**Rationale:** Generic error screens ("Something went wrong") 
-leave low-literacy users with no actionable path forward. 
-Each error type has a different correct user response: check 
-your connection, sign in again, or call support. Conflating 
-these into one screen forces users to make a diagnostic decision 
-they may not have the technical literacy to make. Separating 
-them moves the diagnostic burden from user to system.
-
-**Phone number on general error only:** The support phone number 
-appears exclusively on the unknown error screen because it is 
-the only state where the user has no self-service recovery path. 
-Showing it on all error screens would train users to call support 
-for problems they can resolve themselves, creating unnecessary 
-support burden.
+**Known limitations:** Red is used as a signal for three different
+things: a falling price, the sell button, and the line on two error
+screens. Users may read it as a general warning. On the Market screen,
+direction is shown by the color of a dot alone, with no arrow, which
+does not work for users who cannot tell red from green.
 
 ---
 
-## Decision 7 — No onboarding tutorial
+## Decision 4: Locally meaningful units before birr amounts
 
-**Decision:** The onboarding screen contains a welcome message 
-and a single start button. There is no feature walkthrough or 
-tutorial sequence.
+**Decision:** On the Portfolio screens, a change in value is first
+expressed as an equivalent in kilograms of coffee. The birr amount
+appears on the next screen, next to the coffee equivalent. The Voice
+Response screen does not follow this yet: it shows a percentage and a
+birr amount only. Months of school fees are a second possible unit, not
+shown in the current screens.
 
-**Rationale:** Tutorial sequences assume users will read and 
-retain instructional text before using an interface. For 
-low-literacy users this assumption fails. Research on onboarding 
-design for low-literacy populations (Medhi et al., 2011) 
-consistently shows that tutorials are skipped or misunderstood, 
-and that learning through direct interaction with a simple 
-interface outperforms tutorial-based onboarding. The help screen 
-provides a visual reference for users who need it after 
-experiencing confusion, rather than front-loading information 
-before any confusion has occurred.
+**Rationale:** This is a hypothesis: a familiar quantity may be easier
+to interpret than an abstract change in the value of a share. None of
+the studies cited in this document tests it. It is research question 2
+of the planned study.
+
+**Choice of unit:** Coffee (ቡና) was chosen on the assumption that it is
+familiar to both urban and rural users. That assumption has not been
+tested.
+
+**Known limitations:** The equivalents in the screens are illustrative
+and are not calculated from a current coffee price. Coffee prices also
+change, so the same birr amount would equal a different quantity of
+coffee at different times. A working version would need a price source
+and a rule for updating it.
+
+---
+
+## Decision 5: Voice query interface
+
+**Decision:** A microphone button appears on the Home, Portfolio and
+Market screens. It opens a screen where the user can ask a question in
+spoken Amharic.
+
+**Rationale:** Medhi, Gautama and Toyama (2009) compared three
+money-transfer interfaces with 58 non-literate and semi-literate
+participants in India. None of the 20 participants using the text
+interface completed the task, compared with 13 of 18 using the spoken
+dialog and all 20 using graphics with voice instructions. The spoken
+dialog was faster and needed less help than the graphical version. Voice
+is therefore offered alongside the graphical interface, not instead of
+it.
+
+**Limits of this evidence:** Those interfaces guided participants
+through one money-transfer task. This prototype lets users ask open
+questions, which is a different kind of interaction, so the study
+motivates this decision but does not validate it.
+
+**Known limitations:** The prototype contains no speech recognition, and
+no voice test has been run. The plan is a Wizard of Oz test, in which a
+researcher produces the responses by hand. Medhi et al. (2009) ran their
+spoken-dialog system in the same way. Medhi et al. (2011) also recommend
+voice annotation wherever possible. Apart from the voice response, the
+current screens show no way to hear the on-screen text read aloud.
+
+---
+
+## Decision 6: Three distinct error states
+
+**Decision:** The prototype handles three error types separately: no
+internet connection, session timeout, and unknown general error. Each
+has its own picture and message, and at least one action to take next.
+
+**Rationale:** Each error needs a different response from the user:
+check the connection, sign in again, or, when the cause is unknown, try
+again or call support. One generic screen would leave the user to work
+out which applies.
+Srivastava et al. (2021) recommend clear, jargon-free error messages
+that say how to resolve the problem. Splitting errors into these three
+types is a design judgment.
+
+**Phone number:** Among the error screens, the support number appears
+only on the general error, because that is the only case where the app
+cannot tell the user what went wrong. The number is also on the Help
+screen.
+
+---
+
+## Decision 7: No onboarding tutorial
+
+**Decision:** The onboarding screen contains a short welcome message and
+a single start button. There is no feature walkthrough or tutorial.
+
+**Rationale:** A tutorial made of written instructions would depend on
+the reading that this design tries to avoid. The Help screen gives a
+short visual reference instead.
+
+**Evidence against this decision:** This argument applies to written
+tutorials, not to all tutorials. Srivastava et al. (2021) recommend help
+tutorials in audio and video. In Medhi et al. (2009), the graphical
+interface included an introductory video with a tutorial, and the
+authors suggest that it helped participants understand the service. A
+short audio or video introduction may work better than none.
+
+**Known limitation:** Medhi et al. (2007) argue that help must be
+available on every page. In the current screens, Help is an option on
+the Home screen only.
 
 ---
 
 ## Limitations of This Design Process
 
-This prototype was designed without direct input from the target 
-user population during the design phase. All design decisions 
-reflect the designer's interpretation of existing literature 
-and prior experience building financial interfaces for Ethiopian 
-users. The usability study is designed to 
-surface the ways in which these decisions were wrong, not to 
-confirm that they were right. Institutional affiliation and 
-ethics review are required before the study can be conducted 
+This prototype was designed without direct input from the target user
+population. All design decisions reflect the designer's interpretation
+of existing literature and prior experience building financial
+interfaces for Ethiopian users.
+
+The comparison of text, voice and graphical interfaces cited here was
+done in India. Whether its results hold in Ethiopia is an open question.
+
+The current screens cannot answer the research questions on their own.
+The Portfolio Overview states the direction in words as well as with
+color and an arrow, so a correct answer would not show which of them the
+participant used. Each research question needs a comparison version (for
+example, birr only, or text navigation only) that has not been designed
+yet.
+
+The planned usability study is meant to surface the ways in which these
+decisions are wrong, not to confirm that they are right. Institutional
+support and ethics review are required before it can be conducted
 responsibly.
 
 ---
 
 ## References
 
-- McDougall, S., Curry, M., & de Bruijn, O. (1999). Measuring 
-  symbol and icon characteristics.
-- Hunsicker, S. (2012). The effect of color on conscious and 
-  unconscious cognition.
-- Bock, et al. (2016). Framing effects in financial decision making.
-- Ibtasam, S., et al. (2018). Knowledge, access, and 
-  decision-making: Women's financial inclusion in Pakistan. COMPASS.
-- Vashistha, A., et al. (2015). Sangeet Swara. CHI.
-- Medhi, I., et al. (2011). A comparison of mobile money-transfer 
-  UIs for non-literate and semi-literate users. CHI.
-- Kelley, J. F. (1984). An iterative design methodology for 
-  user-friendly natural language office information applications.
-- Linxen, S., et al. (2021). How WEIRD is CHI? CHI.
+- Belay, E. G., & McCrickard, D. S. (2015). Comparing literature claims
+  and user claims for mobile user interface design: A case study
+  considering m-health application. *IEEE CTS 2015*, 418–425.
+  https://doi.org/10.1109/CTS.2015.7210460
+- Medhi, I., Gautama, S. N. N., & Toyama, K. (2009). A comparison of
+  mobile money-transfer UIs for non-literate and semi-literate users.
+  *Proceedings of CHI 2009*, 1741–1750.
+  https://doi.org/10.1145/1518701.1518970
+- Medhi, I., Patnaik, S., Brunskill, E., Gautama, S. N. N., Thies, W., &
+  Toyama, K. (2011). Designing mobile interfaces for novice and
+  low-literacy users. *ACM Transactions on Computer-Human Interaction*,
+  18(1), Article 2. https://doi.org/10.1145/1959022.1959024
+- Medhi, I., Sagar, A., & Toyama, K. (2007). Text-free user interfaces
+  for illiterate and semiliterate users. *Information Technologies and
+  International Development*, 4(1), 37–50.
+- Srivastava, A., Kapania, S., Tuli, A., & Singh, P. (2021). Actionable
+  UI design guidelines for smartphone applications inclusive of
+  low-literate users. *Proceedings of the ACM on Human-Computer
+  Interaction*, 5(CSCW1), Article 136. https://doi.org/10.1145/3449210
+- StatCounter Global Stats (2026). Mobile operating system market share
+  in Ethiopia, September 2026.
+  https://gs.statcounter.com/os-market-share/mobile/ethiopia
